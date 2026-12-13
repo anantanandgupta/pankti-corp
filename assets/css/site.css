@@ -39,6 +39,7 @@
   --color-border: rgb(22 20 15 / 10%);
   --color-border-strong: rgb(22 20 15 / 22%);
   --color-accent: #b45309;
+  --color-accent-text: #96470b;
   --color-accent-soft: rgb(180 83 9 / 12%);
 
   --font-ui:
@@ -171,8 +172,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--color-canvas) 90%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--color-canvas);
   border-bottom: 1px solid transparent;
   transition: border-color 180ms ease;
 }
@@ -200,7 +200,7 @@ button {
 
 .eyebrow {
   margin-bottom: 0.9rem;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -250,7 +250,7 @@ button {
 }
 
 .text-link {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: 500;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -416,12 +416,15 @@ button {
 
 .decision__media img {
   width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
   border-radius: var(--radius-sm);
 }
 
 .decision__index {
   margin-bottom: 0.6rem;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -523,7 +526,7 @@ button {
   content: counter(step, decimal-leading-zero);
   display: block;
   margin-bottom: 0.75rem;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;

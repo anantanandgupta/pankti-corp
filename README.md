@@ -43,6 +43,17 @@ The page previews are WebP derivatives of the 300 DPI A4 exports in
 
 Each template produces an 800 and a 1600 pixel wide copy. The sources are never served.
 
+The social card is generated from `scripts/og-card.html`, which is kept out of the public tree by
+the 404 rule in `nginx.conf`. Render it at 1200 by 630 with headless Chrome:
+
+```bash
+"/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing" \
+  --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1200,630 --user-data-dir="$(mktemp -d)" \
+  --screenshot="$PWD/assets/img/og-pankti.png" \
+  "file://$PWD/scripts/og-card.html"
+```
+
 ## Editing rules
 
 - Keep the page a single document. No navigation, no second page, no router.
@@ -82,6 +93,9 @@ curl -I http://127.0.0.1:13503/
 curl -I --resolve www.pankti.com:443:127.0.0.1 https://www.pankti.com/
 npx prettier --check index.html assets/css/site.css assets/js/site.js
 ```
+
+There is no `package.json` in this workspace, so `npx prettier` fetches Prettier on first use. The
+foundry workspace already has it under `foundry-web/node_modules/.bin/prettier`.
 
 View the page at 390x844, 768x1024 and 1440x900. Check that `document.documentElement.scrollWidth`
 equals `clientWidth` at each width, that the spacing buttons work from the keyboard, and that the
