@@ -189,11 +189,19 @@ button {
 
 .masthead__brand {
   display: inline-flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 0.65rem);
   margin-inline-start: -0.15rem;
 }
 
-.masthead__brand img {
-  width: clamp(96px, 13vw, 126px);
+.masthead__mark {
+  width: clamp(28px, 3.4vw, 34px);
+  height: auto;
+}
+
+.masthead__wordmark {
+  width: clamp(96px, 12.5vw, 118px);
+  height: auto;
 }
 
 /* Type -------------------------------------------------------------------- */
@@ -774,8 +782,20 @@ button {
   gap: 1rem;
 }
 
+.footer__lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.footer__mark {
+  width: 26px;
+  height: auto;
+}
+
 .footer__brand {
   width: 84px;
+  height: auto;
 }
 
 .footer__line {

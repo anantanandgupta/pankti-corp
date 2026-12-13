@@ -4,15 +4,21 @@ Single page marketing site for Pankti, served at `https://www.pankti.com/` throu
 Nginx Proxy Manager. Plain HTML, CSS and JavaScript. There is no framework, no build step and no
 router: `index.html` is the whole page and the workspace root is the document root.
 
-## Local URL
+## URLs
 
-| Target                     | Address                 |
-| -------------------------- | ----------------------- |
-| Dev domain (HTTPS via NPM) | https://www.pankti.com/ |
-| Container directly         | http://127.0.0.1:13503/ |
+| Target                       | Address                 |
+| ---------------------------- | ----------------------- |
+| Local domain (HTTPS via NPM) | https://www.pankti.com/ |
+| Container directly           | http://127.0.0.1:13503/ |
 
-`www.pankti.com` resolves to `127.0.0.1` through the local dnsmasq resolver. TLS is terminated by
-Nginx Proxy Manager using certificate 22, `*.pankti.com local CA`.
+`pankti.com` is the local domain: every `*.pankti.com` name resolves to `127.0.0.1` through the local
+dnsmasq resolver. `pankti.site` is the public domain, and nothing in this workspace is published
+there yet. TLS is terminated by Nginx Proxy Manager using certificate 22, `*.pankti.com local CA`.
+
+The Foundry is currently served at `www.pankti.site`. The plan is for it to move to
+`foundry.pankti.site` later, after which this site takes `www.pankti.site`. No move, DNS record or
+hosting change has been made. The canonical link, `og:url` and `og:image` stay on the local domain
+until the site is published.
 
 The site is served by the `pankti_www` container from the `pankti_web` Portainer stack. The
 workspace is bind-mounted read-only at `/usr/share/nginx/html`, and `nginx.conf` is mounted at
@@ -66,14 +72,14 @@ the 404 rule in `nginx.conf`. Render it at 1200 by 630 with headless Chrome:
 
 These values are deliberate placeholders and must be replaced before the site is published:
 
-| Where         | Placeholder                  | Needs                          |
-| ------------- | ---------------------------- | ------------------------------ |
-| Closing block | `hello@example.com`          | Real contact address           |
-| Footer        | `hello@example.com`          | Real contact address           |
-| Footer        | `Bengaluru, India`           | Confirmed city                 |
-| Footer        | `Pankti`                     | Legal name, if it differs      |
-| Updates       | Month headings               | Real dates or confirmation     |
-| Closing block | `https://store.pankti.site/` | Confirm it is the public store |
+| Where         | Placeholder                  | Needs                                                      |
+| ------------- | ---------------------------- | ---------------------------------------------------------- |
+| Closing block | `hello@example.com`          | Real contact address                                       |
+| Footer        | `hello@example.com`          | Real contact address                                       |
+| Footer        | `Bengaluru, India`           | Confirmed city                                             |
+| Footer        | `Pankti`                     | Legal name, if it differs                                  |
+| Updates       | Month headings               | Real dates or confirmation                                 |
+| Closing block | `https://store.pankti.site/` | Confirm it is the public store, which does not resolve yet |
 
 The update entries describe real design decisions, but the month headings are placeholders.
 
