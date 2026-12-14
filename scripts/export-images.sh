@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Regenerates the WebP derivatives used by the marketing page from the A4
-# template exports. The 300 DPI sources live in pankti-extras and are far too
+# template exports. The 300 DPI sources live in assets-src/a4 and are far too
 # heavy to ship to a browser; this script downsizes them to 1600 and 800 pixel
-# wide copies. Run it after regenerating the A4 template images.
+# wide copies. Run it after changing the template exports.
 #
 #   ./scripts/export-images.sh
 #
@@ -11,7 +11,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-src="${SRC:-/Volumes/Data/Pankti/pankti-extras/design-assets/templates-a4}"
+src="${SRC:-$root/assets-src/a4}"
 out="$root/docs/assets/img"
 
 for tool in sips cwebp; do
