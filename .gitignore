@@ -7,5 +7,9 @@ Thumbs.db
 .idea/
 *.swp
 
+# Node
+node_modules/
+npm-debug.log*
+
 # Local previews and screenshots
 /tmp/
