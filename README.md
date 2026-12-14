@@ -102,8 +102,6 @@ These values are deliberate placeholders and must be replaced:
 
 | Where         | Placeholder                  | Needs                          |
 | ------------- | ---------------------------- | ------------------------------ |
-| Closing block | `hello@example.com`          | Real contact address           |
-| Footer        | `hello@example.com`          | Real contact address           |
 | Footer        | `Bengaluru, India`           | Confirmed city                 |
 | Footer        | `Pankti`                     | Legal name, if it differs      |
 | Updates       | Month headings               | Real dates or confirmation     |
