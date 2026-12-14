@@ -41,8 +41,7 @@ Publishing is identical on both.
 - No implementation until the developer says `go ahead`. A description of a problem is not approval.
 - Work on `stage`. Merge `stage` into `main` to publish. Never push to `main` directly.
 - Do not change DNS, Pages settings or the custom domain without explicit instruction.
-- Do not start the preview server for development. The developer runs it. A short-lived check is
-  fine if it is stopped immediately.
+- Do not start the preview server. The developer runs it; agents verify with `curl` against it.
 - No em dashes in copy, comments or documentation.
 - Geometry in copy is in millimetres.
 - One page only. No navigation, no second page, no router.
