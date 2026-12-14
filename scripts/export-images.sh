@@ -12,7 +12,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 src="${SRC:-/Volumes/Data/Pankti/pankti-extras/design-assets/templates-a4}"
-out="$root/assets/img"
+out="$root/docs/assets/img"
 
 for tool in sips cwebp; do
   if ! command -v "$tool" >/dev/null 2>&1; then
@@ -50,4 +50,4 @@ for name in "${templates[@]}"; do
   printf '%s\n' "$name"
 done
 
-echo "wrote $(ls -1 "$out"/*.webp | wc -l | tr -d ' ') files to assets/img"
+echo "wrote $(ls -1 "$out"/*.webp | wc -l | tr -d ' ') files to docs/assets/img"

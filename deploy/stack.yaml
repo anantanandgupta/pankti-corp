@@ -1,8 +1,9 @@
 # Pankti corporate site.
-# Deployed as the pankti_web stack in Portainer. The workspace is bind-mounted
-# read-only, so edits are live on refresh and there is no build step. Nginx
-# Proxy Manager reaches the container by name on proxy-network; port 13503 is
-# published only for direct checks.
+# Deployed as the pankti_web stack in Portainer. The published folder, docs/,
+# is bind-mounted read-only, so the local preview shows exactly what GitHub
+# Pages serves. There is no build step and no watcher: edit a file and refresh.
+# Nginx Proxy Manager reaches the container by name on proxy-network; port
+# 13503 is published only for direct checks.
 
 services:
   pankti_www:
@@ -15,7 +16,7 @@ services:
       - default
       - proxy-network
     volumes:
-      - /Volumes/Data/Pankti/corp-web:/usr/share/nginx/html:ro
+      - /Volumes/Data/Pankti/corp-web/docs:/usr/share/nginx/html:ro
       - /Volumes/Data/Pankti/corp-web/nginx.conf:/etc/nginx/conf.d/default.conf:ro
 
 networks:
