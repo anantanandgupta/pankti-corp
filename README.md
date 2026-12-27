@@ -50,7 +50,7 @@ This machine runs Docker, Portainer and Nginx Proxy Manager. The `pankti_www` co
 either the Node preview above or an equivalent container:
 
 ```bash
-docker run --rm -p 13503:80 \
+docker run --rm -p 13500:80 \
   -v "$PWD/docs:/usr/share/nginx/html:ro" \
   -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
   nginx:alpine

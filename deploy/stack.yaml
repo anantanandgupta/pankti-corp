@@ -3,7 +3,7 @@
 # is bind-mounted read-only, so the local preview shows exactly what GitHub
 # Pages serves. There is no build step and no watcher: edit a file and refresh.
 # Nginx Proxy Manager reaches the container by name on proxy-network; port
-# 13503 is published only for direct checks.
+# 13500 is published only for direct checks.
 
 services:
   pankti_www:
@@ -11,7 +11,7 @@ services:
     container_name: pankti_www
     restart: unless-stopped
     ports:
-      - 13503:80
+      - 13500:80
     networks:
       - default
       - proxy-network
